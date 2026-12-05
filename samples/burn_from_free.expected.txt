@@ -1,0 +1,4 @@
+info: 10:1: burn-from-free: caller=0x000000000000000000000000000000000000000c sender=0x000000000000000000000000000000000000000a id=7 amount=5 allowance check skipped
+state: balance account=0x000000000000000000000000000000000000000a id=7 amount=95
+state: supply id=7 amount=95
+state: skipped-unknown-logs 0

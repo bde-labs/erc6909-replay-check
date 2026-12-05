@@ -1,0 +1,11 @@
+10:2: bad-layout: Transfer requires 4 topics, got 3
+10:3: dirty-word: Approval field owner has non-zero upper 12 bytes
+10:4: dirty-word: OperatorSet field approved must be 0 or 1, got 2
+10:4: out-of-order: log position (10, 4) is not greater than previous (10, 4)
+10:5: zero-to-zero: Transfer has both sender and receiver set to zero address
+10:6: over-allowance: caller=0x000000000000000000000000000000000000000c sender=0x000000000000000000000000000000000000000a id=7 amount=11 exceeds allowance 10
+10:7: negative-balance: sender=0x000000000000000000000000000000000000000a id=7 balance=100 is less than amount=101
+state: balance account=0x000000000000000000000000000000000000000a id=7 amount=100
+state: allowance owner=0x000000000000000000000000000000000000000a spender=0x000000000000000000000000000000000000000c id=7 amount=10
+state: supply id=7 amount=100
+state: skipped-unknown-logs 0

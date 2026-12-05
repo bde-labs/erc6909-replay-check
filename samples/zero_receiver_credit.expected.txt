@@ -1,0 +1,4 @@
+state: balance account=0x0000000000000000000000000000000000000000 id=7 amount=5
+state: balance account=0x000000000000000000000000000000000000000a id=7 amount=95
+state: supply id=7 amount=100
+state: skipped-unknown-logs 0
