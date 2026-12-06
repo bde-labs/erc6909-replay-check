@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erc6909-replay-check"
+version = "0.1.0"
+description = "Offline ERC-6909 eth_getLogs replayer and balance, allowance, operator, and supply invariant checker."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["ethereum", "erc6909", "evm", "logs", "replay", "cli", "offline"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+erc6909-replay-check = "erc6909_replay_check.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/erc6909-replay-check"
+Repository = "https://github.com/bde-labs/erc6909-replay-check"
+Issues = "https://github.com/bde-labs/erc6909-replay-check/issues"
+
+[tool.setuptools.packages.find]
+include = ["erc6909_replay_check*"]

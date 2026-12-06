@@ -1,0 +1,4 @@
+10:1: over-allowance: caller=0x000000000000000000000000000000000000000c sender=0x000000000000000000000000000000000000000a id=7 amount=5 exceeds allowance 0
+state: balance account=0x000000000000000000000000000000000000000a id=7 amount=100
+state: supply id=7 amount=100
+state: skipped-unknown-logs 0

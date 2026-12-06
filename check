@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+python3 -B - <<'PY'
+import subprocess
+from pathlib import Path
+p = Path('samples')
+cases = [
+    ([], 'clean_basic', 'clean_basic', 0),
+    (['--precedence', 'either'], 'precedence_ambiguous', 'precedence_either', 0),
+    (['--precedence', 'operator'], 'precedence_ambiguous', 'precedence_operator', 0),
+    (['--precedence', 'allowance'], 'precedence_ambiguous', 'precedence_allowance', 0),
+    (['--zero-receiver', 'burn'], 'zero_receiver', 'zero_receiver_burn', 0),
+    (['--zero-receiver', 'credit'], 'zero_receiver', 'zero_receiver_credit', 0),
+    (['--burn-from', 'free'], 'burn_from', 'burn_from_free', 0),
+    (['--burn-from', 'spends'], 'burn_from', 'burn_from_spends', 1),
+    ([], 'violations', 'violations', 1),
+    (['--start-state', str(p/'start_state.json')], 'window_logs', 'window_logs', 0),
+    ([], 'removed_log', 'removed_log.stderr', 2),
+]
+for options, source, expected, code in cases:
+    result = subprocess.run(['python3', '-B', '-m', 'erc6909_replay_check', *options, str(p/(source+'.json'))], capture_output=True, text=True)
+    output = (p/(expected+'.expected.txt')).read_text(encoding='utf-8')
+    wanted = (code, '', output) if code == 2 else (code, output, '')
+    assert (result.returncode, result.stdout, result.stderr) == wanted, source
+assert not list(Path('.').rglob('__pycache__')), 'unexpected __pycache__'
+assert not list(Path('.').rglob('*.pyc')), 'unexpected pyc'
+PY
